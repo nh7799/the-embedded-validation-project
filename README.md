@@ -1,16 +1,68 @@
-# React + Vite
+# Embedded Validation Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite dashboard prototype for visualising embedded firmware validation results across simulated lab devices.
 
-Currently, two official plugins are available:
+This project was built to practise the kind of internal software tools used by engineering teams to test, monitor, and analyse embedded systems. Instead of building a generic CRUD app, this dashboard focuses on validation runs, device status, firmware versions, logs, failures, and pass/fail outcomes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Why I Built This
 
-## React Compiler
+Many embedded software teams need tools that help engineers understand whether firmware is behaving correctly across different devices and test environments.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This project simulates a small version of that workflow:
 
-## Expanding the ESLint configuration
+- firmware validation runs are generated as structured data
+- each run is linked to a test suite, device, firmware version, duration, logs, and failure count
+- the dashboard summarises the overall system status
+- engineers can filter results by pass, fail, or warning state
+- failure insights are shown in a clear format for quick review
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The goal was to demonstrate practical software engineering skills around dashboards, validation data, debugging workflows, and engineering visibility.
+
+## Current Version
+
+This is currently a front-end prototype using simulated validation data.
+
+The next planned version will include a Python FastAPI backend and a database so validation results can be stored and queried through an API.
+
+## Features
+
+- Summary cards for total validation runs, passed runs, failed runs, warnings, and processed logs
+- Validation run table with device name, firmware version, test suite, status, duration, log count, failure count, and timestamp
+- Status filtering for Passed, Failed, Warning, and All runs
+- Device pool section showing simulated lab machine availability
+- Failure intelligence panel showing example failure summaries
+- Responsive dashboard layout for desktop and smaller screens
+- Clean component-based React structure
+
+## Tech Stack
+
+- React
+- Vite
+- JavaScript
+- CSS
+- Simulated embedded validation data
+
+## Engineering Concepts Practised
+
+This project helped me practise:
+
+- building dashboard-style user interfaces
+- structuring realistic engineering data
+- using React state for filtering
+- creating reusable components
+- thinking about validation workflows
+- presenting technical data clearly
+- designing software around real engineering use cases
+
+## Project Structure
+
+```txt
+embedded-validation-dashboard/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── public/
+├── package.json
+└── README.md
